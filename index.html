@@ -4,289 +4,216 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#101a30">
+<meta name="theme-color" content="#101827">
 <title>My Vehicle Care</title>
 
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f2f5fa;color:#172033}
-button,input,select{font:inherit}
-header{background:#101a30;color:white;padding:28px 20px 30px;border-radius:0 0 28px 28px}
-header h1{margin:8px 0;font-size:27px}
-header p{color:#bdc9da;margin:12px 0 24px}
-.stats{display:flex;gap:12px}
-.stat{background:#233750;border-radius:16px;padding:17px;flex:1}
-.stat strong{font-size:29px;display:block}
-.stat span{color:#c6d2e2;font-size:14px}
-main{padding:22px 15px;max-width:850px;margin:auto}
-.section-head{display:flex;justify-content:space-between;align-items:center;margin:5px 0 15px}
-h2{font-size:21px}
-.btn{border:0;border-radius:12px;padding:12px 16px;background:#0866e9;color:white;font-weight:bold;cursor:pointer}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
-.vehicle{background:white;border-radius:19px;padding:10px;box-shadow:0 3px 15px #1527440b;cursor:pointer;min-width:0}
-.vehicle img{width:100%;height:145px;object-fit:contain;background:#eaf0f7;border-radius:13px}
-.vehicle h3{font-size:16px;margin:12px 2px 5px}
-.vehicle p{font-size:13px;color:#778397;margin:5px 2px}
-.tag{display:inline-block;background:#e9f2ff;color:#2861a0;padding:6px 10px;border-radius:9px;font-size:12px;margin:5px 2px}
-.panel{background:white;border-radius:18px;padding:17px;margin:16px 0;box-shadow:0 3px 15px #1527440b}
-.hidden{display:none!important}
-.back{background:#e6edf7;color:#263750;margin-bottom:12px}
-.profile-img{width:100%;height:220px;object-fit:contain;background:#eaf0f7;border-radius:15px}
-.details{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:15px}
-.detail{background:#f2f5fa;padding:12px;border-radius:12px;font-size:13px}
-.detail b{display:block;margin-top:6px;font-size:15px;overflow-wrap:anywhere}
-input,select{width:100%;padding:12px;border:1px solid #d7deea;border-radius:10px;background:white;margin:6px 0 13px}
-label{font-size:13px;font-weight:bold}
-.action{width:100%;padding:12px;border:0;border-radius:10px;background:#eaf2ff;color:#1558aa;font-weight:bold;margin:5px 0;cursor:pointer}
-.danger{background:#fff0f0;color:#bd3333}
-.reminder{border-bottom:1px solid #e8edf4;padding:12px 0}
+body{margin:0;background:#f3f5f9;color:#172033;font-family:Arial,sans-serif}
+header{background:#101827;color:white;padding:25px 18px 30px;border-radius:0 0 25px 25px}
+header h1{margin:0;font-size:25px}
+header p{color:#b9c3d2;font-size:13px}
+.stats{display:flex;gap:10px;margin-top:20px}
+.stat{background:#263449;padding:13px;border-radius:13px;flex:1}
+.stat strong{display:block;font-size:23px}
+.stat small{color:#c5cfdd}
+main{padding:18px}
+.section-title{display:flex;justify-content:space-between;align-items:center}
+.section-title h2{font-size:19px}
+button{border:0;border-radius:10px;padding:11px 15px;background:#2563eb;color:white;font-weight:bold}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.card{background:white;border-radius:15px;padding:10px;box-shadow:0 3px 12px #1522380c;cursor:pointer;min-width:0}
+.vehicle-pic{height:105px;border-radius:11px;background:linear-gradient(135deg,#e8edf5,#cbd5e1);display:flex;align-items:center;justify-content:center;font-size:55px}
+.card h3{font-size:14px;margin:10px 0 5px}
+.card p{font-size:11px;color:#64748b;margin:0;word-break:break-word}
+.tag{display:inline-block;margin-top:8px;background:#eaf1ff;color:#2454b5;padding:5px 8px;border-radius:7px;font-size:10px}
+.panel{background:white;padding:16px;border-radius:15px;margin-top:20px}
+.panel h3{margin-top:0}
+.reminder{padding:11px 0;border-bottom:1px solid #edf0f4;font-size:13px}
 .reminder:last-child{border:0}
-.small{font-size:12px;color:#78869a}
-footer{text-align:center;color:#8993a3;font-size:12px;padding:25px}
-@media(max-width:370px){
-.grid{gap:8px}
-.vehicle img{height:115px}
-.vehicle h3{font-size:14px}
-.stats{gap:7px}
-}
+.hidden{display:none!important}
+.back{background:#e8edf5;color:#172033;margin-bottom:15px}
+.detail-head{background:#101827;color:white;padding:20px;border-radius:16px}
+.detail-head .vehicle-pic{height:130px}
+.detail-head h2{margin-bottom:5px}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:15px}
+.action{background:#f3f6fb;padding:14px;border-radius:12px}
+.action strong{display:block;font-size:13px}
+.action small{color:#64748b}
+.action button{margin-top:10px;padding:7px 9px;font-size:11px}
+input,select{width:100%;padding:12px;border:1px solid #dce2eb;border-radius:9px;margin:7px 0 13px;background:white}
+label{font-size:12px;font-weight:bold}
+.full{width:100%;margin-top:8px}
+footer{text-align:center;padding:25px;color:#8993a2;font-size:11px}
+#notificationStatus{font-size:12px;color:#64748b;margin-top:10px}
 </style>
 </head>
 
 <body>
-
 <header>
 <h1>🚘 My Vehicle Care</h1>
 <p>Your vehicles. Your maintenance. One place.</p>
 <div class="stats">
-<div class="stat"><strong id="vehicleCount">7</strong><span>Vehicles</span></div>
-<div class="stat"><strong id="reminderCount">0</strong><span>Reminders</span></div>
+<div class="stat"><strong id="total">7</strong><small>Vehicles</small></div>
+<div class="stat"><strong id="pending">0</strong><small>Reminders</small></div>
 </div>
 </header>
 
 <main>
-
 <section id="home">
-<div class="section-head">
+<div class="section-title">
 <h2>My Vehicles</h2>
-<button class="btn" onclick="showAdd()">+ Add</button>
+<button onclick="showAdd()">+ Add</button>
 </div>
+
 <div class="grid" id="vehicleGrid"></div>
 
 <div class="panel">
-<div class="section-head"><h2>Upcoming Reminders</h2></div>
-<div id="homeReminders"></div>
+<h3>🔔 Notifications</h3>
+<p>Enable notifications to receive vehicle care alerts.</p>
+<button class="full" onclick="enableNotifications()">Enable Notifications</button>
+<button class="full" onclick="testNotification()">Test Notification</button>
+<div id="notificationStatus">Checking notification status...</div>
 </div>
 
 <div class="panel">
-<h2>Weekly Washing</h2>
-<p>🚿 Every Saturday – Clean all vehicles.</p>
-<button class="action" onclick="enableNotifications()">Enable Notifications</button>
-<p class="small" id="notificationStatus">Notifications not enabled yet.</p>
+<h3>🚿 Weekly Vehicle Washing</h3>
+<div class="reminder">Every Saturday – Vehicle Washing</div>
+</div>
+
+<div class="panel">
+<h3>🔔 Upcoming Reminders</h3>
+<div id="reminders">No upcoming reminders.</div>
 </div>
 </section>
 
 <section id="profile" class="hidden">
-<button class="btn back" onclick="goHome()">← Back</button>
-<div class="panel">
-<img id="profileImg" class="profile-img">
-<h2 id="profileName"></h2>
-<p id="profileNumber"></p>
-<div class="details" id="profileDetails"></div>
+<button class="back" onclick="goHome()">← Back</button>
+<div class="detail-head">
+<div class="vehicle-pic" id="detailIcon">🛵</div>
+<h2 id="detailName"></h2>
+<p id="detailNumber"></p>
 </div>
 
 <div class="panel">
-<h2>Maintenance</h2>
-<div id="maintenanceList"></div>
+<h3>Vehicle Care</h3>
+<div class="actions" id="careActions"></div>
 </div>
 
 <div class="panel">
-<h2>Add Maintenance Record</h2>
-<label>Maintenance Type</label>
-<select id="recordType">
-<option>Engine Oil</option>
-<option>Battery Check</option>
-<option>Tyre Check</option>
-<option>General Checkup</option>
-<option>Insurance</option>
-<option>PUC</option>
-<option>Service</option>
-<option>Other</option>
-</select>
-<label>Next Due Date</label>
-<input type="date" id="recordDate">
-<label>Notes</label>
-<input id="recordNotes" placeholder="Enter details">
-<button class="btn" onclick="saveRecord()">Save Record</button>
+<h3>📄 Documents</h3>
+<div id="documents"></div>
 </div>
 
 <div class="panel">
-<h2>Vehicle Documents</h2>
-<p class="small">Add your insurance and document expiry reminders here.</p>
-<button class="action" onclick="document.getElementById('recordType').value='Insurance';document.getElementById('recordDate').focus()">+ Add Insurance Reminder</button>
-<button class="action" onclick="document.getElementById('recordType').value='PUC';document.getElementById('recordDate').focus()">+ Add PUC Reminder</button>
+<h3>📋 Maintenance History</h3>
+<div id="history">No records yet.</div>
 </div>
 </section>
 
 <section id="addPage" class="hidden">
-<button class="btn back" onclick="goHome()">← Back</button>
+<button class="back" onclick="goHome()">← Back</button>
 <div class="panel">
 <h2>Add New Vehicle</h2>
 <label>Vehicle Name</label>
-<input id="newName" placeholder="Vehicle name">
+<input id="newName" placeholder="Enter vehicle name">
 <label>Registration Number (optional)</label>
-<input id="newNumber" placeholder="Vehicle number">
+<input id="newNumber" placeholder="Enter number">
 <label>Vehicle Type</label>
 <select id="newType">
 <option>Two Wheeler</option>
 <option>Four Wheeler</option>
 <option>Electric Two Wheeler</option>
 </select>
-<label>Photo URL (optional)</label>
-<input id="newPhoto" placeholder="Photo URL">
-<button class="btn" onclick="addVehicle()">Save Vehicle</button>
+<button class="full" onclick="addVehicle()">Save Vehicle</button>
 </div>
 </section>
-
 </main>
 
-<footer>MY VEHICLE CARE • Personal Vehicle Maintenance</footer>
+<footer>MY VEHICLE CARE • Personal Vehicle Manager</footer>
 
 <script>
-const defaultVehicles=[
-{
-id:"pleasure",name:"Honda Pleasure",number:"GJ05 FA 3627",
-type:"Two Wheeler",
-photo:"IMG_79e578ff-9586-46a8-8a5a-1dc11e322e27.jpg"
-},
-{
-id:"jupiter",name:"TVS Jupiter",number:"GJ05 MA 9454",
-type:"Two Wheeler",
-photo:"IMG_c9ed1383-4d93-4d9b-91ee-e3773544046a.jpg"
-},
-{
-id:"splendor1",name:"Hero Splendor",number:"GJ15 M 8801",
-type:"Two Wheeler",
-photo:"IMG_2884ee6e-10ea-47a1-879d-9bc0590373c1.jpg"
-},
-{
-id:"splendor2",name:"Hero Honda Splendor",number:"GJ05 F 1258",
-type:"Two Wheeler",
-photo:"IMG_c0c41d31-a8f7-45f7-83b3-70a01546512c.jpg"
-},
-{
-id:"wagonr",name:"Maruti Suzuki Wagon R",number:"GJ05 CH 6939",
-type:"Four Wheeler",
-photo:"processed_1ba0773b-1b52-4df7-815c-ec17f2898d68.jpg"
-},
-{
-id:"hexa",name:"Tata Hexa",number:"GJ05 RE 6993",
-type:"Four Wheeler",
-photo:"IMG_00242f19-8b21-4a29-b93c-9ce56b2e3768.jpg"
-},
-{
-id:"tunwal",name:"Tunwal Lethino Pro",number:"No Registration Number",
-type:"Electric Two Wheeler",
-photo:"IMG_d0c26316-4164-4d0d-8cb5-186178eadfe4.jpg"
-}
+const initialVehicles=[
+{name:"Honda Pleasure",number:"GJ05 FA 3627",type:"Two Wheeler",icon:"🛵"},
+{name:"TVS Jupiter",number:"GJ05 MA 9454",type:"Two Wheeler",icon:"🛵"},
+{name:"Hero Splendor",number:"GJ15 M 8801",type:"Two Wheeler",icon:"🏍️"},
+{name:"Hero Honda Splendor",number:"GJ05 F 1258",type:"Two Wheeler",icon:"🏍️"},
+{name:"Maruti Suzuki WagonR",number:"GJ05 CH 6939",type:"Four Wheeler",icon:"🚗"},
+{name:"Tata Hexa",number:"GJ05 RE 6993",type:"Four Wheeler",icon:"🚙"},
+{name:"Tunwal",number:"Electric",type:"Electric Two Wheeler",icon:"⚡"}
 ];
 
-const savedVehicles=localStorage.getItem("mvc_vehicles");
-let vehicles=savedVehicles?JSON.parse(savedVehicles):defaultVehicles;
-let records=JSON.parse(localStorage.getItem("mvc_records")||"[]");
-let currentId=null;
+let vehicles=JSON.parse(localStorage.getItem("myVehicles")||"null")||initialVehicles;
+let selected=0;
 
-function saveData(){
-localStorage.setItem("mvc_vehicles",JSON.stringify(vehicles));
-localStorage.setItem("mvc_records",JSON.stringify(records));
-}
+const careItems=["Engine Oil","Battery Check","Tyre Check","General Service"];
+const documentItems=["Insurance","PUC","RC Details"];
 
-function vehicleImage(v){
-return encodeURI(v.photo);
+function save(){
+localStorage.setItem("myVehicles",JSON.stringify(vehicles));
 }
 
 function render(){
-document.getElementById("vehicleCount").textContent=vehicles.length;
-document.getElementById("reminderCount").textContent=records.length;
-document.getElementById("vehicleGrid").innerHTML=vehicles.map(v=>`
-<div class="vehicle" onclick="openProfile('${v.id}')">
-<img src="${vehicleImage(v)}" alt="${v.name}" onerror="this.style.opacity='.2'">
-<h3>${escapeHTML(v.name)}</h3>
-<p>${escapeHTML(v.number)}</p>
-<span class="tag">${escapeHTML(v.type)}</span>
+document.getElementById("total").textContent=vehicles.length;
+document.getElementById("vehicleGrid").innerHTML=vehicles.map((v,i)=>`
+<div class="card" onclick="openProfile(${i})">
+<div class="vehicle-pic">${v.icon||"🚘"}</div>
+<h3>${v.name}</h3>
+<p>${v.number||"No registration number"}</p>
+<span class="tag">${v.type}</span>
 </div>`).join("");
-
-let list=records.map((r,i)=>({...r,index:i}))
-.sort((a,b)=>a.date.localeCompare(b.date));
-
-document.getElementById("homeReminders").innerHTML=list.length?
-list.slice(0,5).map(r=>`
-<div class="reminder">
-<b>${escapeHTML(r.type)}</b>
-<div class="small">${escapeHTML(vehicleName(r.vehicleId))} • ${r.date}</div>
-</div>`).join("")
-:'<p class="small">No reminders added yet.</p>';
 }
 
-function escapeHTML(s){
-return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-}
+function openProfile(i){
+selected=i;
+const v=vehicles[i];
 
-function vehicleName(id){
-return vehicles.find(v=>v.id===id)?.name||"Vehicle";
-}
-
-function openProfile(id){
-currentId=id;
-let v=vehicles.find(x=>x.id===id);
-if(!v)return;
 document.getElementById("home").classList.add("hidden");
 document.getElementById("addPage").classList.add("hidden");
 document.getElementById("profile").classList.remove("hidden");
-document.getElementById("profileImg").src=vehicleImage(v);
-document.getElementById("profileName").textContent=v.name;
-document.getElementById("profileNumber").textContent=v.number;
-document.getElementById("profileDetails").innerHTML=`
-<div class="detail">Vehicle Type<b>${escapeHTML(v.type)}</b></div>
-<div class="detail">Registration<b>${escapeHTML(v.number)}</b></div>
-<div class="detail">Maintenance Records<b>${records.filter(r=>r.vehicleId===id).length}</b></div>
-<div class="detail">Profile<b>Active</b></div>`;
-renderMaintenance();
+
+document.getElementById("detailIcon").textContent=v.icon||"🚘";
+document.getElementById("detailName").textContent=v.name;
+document.getElementById("detailNumber").textContent=v.number||"No registration number";
+
+document.getElementById("careActions").innerHTML=careItems.map(item=>`
+<div class="action">
+<strong>${item}</strong>
+<small>${v[item+"Date"]||"Not recorded"}</small>
+<button onclick="record('${item}')">Update</button>
+</div>`).join("");
+
+document.getElementById("documents").innerHTML=documentItems.map(item=>`
+<div class="action" style="margin-bottom:9px">
+<strong>${item}</strong>
+<small>${v[item+"Date"]||"Expiry date not added"}</small>
+<button onclick="documentDate('${item}')">Set Date</button>
+</div>`).join("");
+
+document.getElementById("history").innerHTML=v.history?.length
+?v.history.map(x=>`<div class="reminder">${x}</div>`).join("")
+:"No records yet.";
 }
 
-function renderMaintenance(){
-let items=records.map((r,i)=>({...r,index:i}))
-.filter(r=>r.vehicleId===currentId)
-.sort((a,b)=>a.date.localeCompare(b.date));
-document.getElementById("maintenanceList").innerHTML=items.length?
-items.map(r=>`
-<div class="reminder">
-<b>${escapeHTML(r.type)}</b>
-<div class="small">Due: ${r.date} ${r.notes?" • "+escapeHTML(r.notes):""}</div>
-<button class="action danger" onclick="deleteRecord(${r.index})">Delete</button>
-</div>`).join("")
-:'<p class="small">No maintenance records yet.</p>';
+function record(item){
+const date=prompt("Enter date (DD/MM/YYYY):");
+if(!date)return;
+const v=vehicles[selected];
+v[item+"Date"]=date;
+v.history=v.history||[];
+v.history.unshift(item+" updated on "+date);
+save();
+openProfile(selected);
 }
 
-function saveRecord(){
-let type=document.getElementById("recordType").value;
-let date=document.getElementById("recordDate").value;
-let notes=document.getElementById("recordNotes").value;
-if(!date){alert("Please select a due date.");return;}
-records.push({vehicleId:currentId,type,date,notes});
-saveData();
-document.getElementById("recordDate").value="";
-document.getElementById("recordNotes").value="";
-render();
-renderMaintenance();
-alert("Maintenance reminder saved.");
-}
-
-function deleteRecord(index){
-if(!confirm("Delete this record?"))return;
-records.splice(index,1);
-saveData();
-render();
-renderMaintenance();
+function documentDate(item){
+const date=prompt("Enter expiry date (DD/MM/YYYY):");
+if(!date)return;
+vehicles[selected][item+"Date"]=date;
+vehicles[selected].history=vehicles[selected].history||[];
+vehicles[selected].history.unshift(item+" expiry set: "+date);
+save();
+openProfile(selected);
 }
 
 function showAdd(){
@@ -296,16 +223,15 @@ document.getElementById("addPage").classList.remove("hidden");
 }
 
 function addVehicle(){
-let name=document.getElementById("newName").value.trim();
-if(!name){alert("Enter vehicle name.");return;}
-let id="custom_"+Date.now();
+const name=document.getElementById("newName").value.trim();
+if(!name){alert("Enter vehicle name");return;}
 vehicles.push({
-id,name,
-number:document.getElementById("newNumber").value.trim()||"Not added",
+name,
+number:document.getElementById("newNumber").value.trim(),
 type:document.getElementById("newType").value,
-photo:document.getElementById("newPhoto").value.trim()||""
+icon:"🚘"
 });
-saveData();
+save();
 goHome();
 }
 
@@ -316,34 +242,96 @@ document.getElementById("home").classList.remove("hidden");
 render();
 }
 
+let swRegistration=null;
+
+async function registerServiceWorker(){
+if(!("serviceWorker" in navigator)){
+document.getElementById("notificationStatus").textContent="Service workers are not supported.";
+return;
+}
+try{
+swRegistration=await navigator.serviceWorker.register("./sw.js");
+await navigator.serviceWorker.ready;
+updateNotificationStatus();
+}catch(error){
+document.getElementById("notificationStatus").textContent="Service worker registration failed.";
+console.error(error);
+}
+}
+
+function updateNotificationStatus(){
+if(!("Notification" in window)){
+document.getElementById("notificationStatus").textContent="Notifications are not supported.";
+return;
+}
+const permission=Notification.permission;
+document.getElementById("notificationStatus").textContent=
+permission==="granted"?"Notifications enabled."
+:permission==="denied"?"Notifications blocked in browser settings."
+:"Notifications not enabled yet.";
+}
+
 async function enableNotifications(){
 if(!("Notification" in window)){
 alert("Notifications are not supported by this browser.");
 return;
 }
-let permission=await Notification.requestPermission();
-document.getElementById("notificationStatus").textContent=
-permission==="granted"?"Notifications enabled.":"Notification permission not granted.";
+const permission=await Notification.requestPermission();
+updateNotificationStatus();
+
 if(permission==="granted"){
-new Notification("My Vehicle Care",{body:"Notifications are enabled."});
+await registerServiceWorker();
+await testNotification();
+}else{
+alert("Notification permission was not granted.");
 }
 }
 
-function checkSaturday(){
-let now=new Date();
+async function testNotification(){
+if(!("Notification" in window)){
+alert("Notifications are not supported.");
+return;
+}
+if(Notification.permission!=="granted"){
+alert("First tap Enable Notifications and allow permission.");
+return;
+}
+try{
+const registration=swRegistration||await navigator.serviceWorker.ready;
+await registration.showNotification("My Vehicle Care 🚗",{
+body:"Notifications are working successfully!",
+tag:"vehicle-care-test"
+});
+}catch(error){
+alert("Could not show notification. Please try again.");
+console.error(error);
+}
+}
+
+async function checkSaturday(){
+const now=new Date();
 if(now.getDay()!==6)return;
-let key="mvc_wash_"+now.toISOString().slice(0,10);
+
+const key="mvc_wash_"+now.getFullYear()+"-"+(now.getMonth()+1)+"-"+now.getDate();
 if(localStorage.getItem(key))return;
+
 if("Notification" in window && Notification.permission==="granted"){
-new Notification("Vehicle Washing Reminder 🚿",{
-body:"Today is Saturday. Time to wash all your vehicles!"
+try{
+const registration=swRegistration||await navigator.serviceWorker.ready;
+await registration.showNotification("Vehicle Washing Reminder 🚿",{
+body:"Today is Saturday. Time to wash all your vehicles!",
+tag:key
 });
 localStorage.setItem(key,"yes");
+}catch(error){
+console.error(error);
+}
 }
 }
 
 render();
-checkSaturday();
+registerServiceWorker().then(checkSaturday);
+updateNotificationStatus();
 </script>
 </body>
 </html>
