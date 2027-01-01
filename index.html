@@ -133,15 +133,17 @@ footer{text-align:center;padding:25px;color:#8993a2;font-size:11px}
 <footer>MY VEHICLE CARE • Personal Vehicle Manager</footer>
 
 <script>
+
 const initialVehicles=[
-{name:"Honda Pleasure",number:"GJ05 FA 3627",type:"Two Wheeler",icon:"🛵"},
-{name:"TVS Jupiter",number:"GJ05 MA 9454",type:"Two Wheeler",icon:"🛵"},
-{name:"Hero Splendor",number:"GJ15 M 8801",type:"Two Wheeler",icon:"🏍️"},
-{name:"Hero Honda Splendor",number:"GJ05 F 1258",type:"Two Wheeler",icon:"🏍️"},
-{name:"Maruti Suzuki WagonR",number:"GJ05 CH 6939",type:"Four Wheeler",icon:"🚗"},
-{name:"Tata Hexa",number:"GJ05 RE 6993",type:"Four Wheeler",icon:"🚙"},
-{name:"Tunwal",number:"Electric",type:"Electric Two Wheeler",icon:"⚡"}
+{name:"Honda Pleasure",number:"GJ05 FA 3627",type:"Two Wheeler",icon:"🛵",image:"IMG_79e578ff-9586-46a8-8a5a-1dc11e322e27.jpg"},
+{name:"TVS Jupiter",number:"GJ05 MA 9454",type:"Two Wheeler",icon:"🛵",image:"IMG_c9ed1383-4d93-4d9b-91ee-e3773544046a.jpg"},
+{name:"Hero Splendor",number:"GJ15 M 8801",type:"Two Wheeler",icon:"🏍️",image:"IMG_2884ee6e-10ea-47a1-879d-9bc0590373c1.jpg"},
+{name:"Hero Honda Splendor",number:"GJ05 F 1258",type:"Two Wheeler",icon:"🏍️",image:"IMG_c0c41d31-a8f7-45f7-83b3-70a01546512c.jpg"},
+{name:"Maruti Suzuki WagonR",number:"GJ05 CH 6939",type:"Four Wheeler",icon:"🚗",image:"processed_1ba0773b-1b52-4df7-815c-ec17f2898d68.jpg"},
+{name:"Tata Hexa",number:"GJ05 RE 6993",type:"Four Wheeler",icon:"🚙",image:"IMG_00242f19-8b21-4a29-b93c-9ce56b2e3768.jpg"},
+{name:"Tunwal",number:"Electric",type:"Electric Two Wheeler",icon:"⚡",image:"IMG_d0c26316-4164-4d0d-8cb5-186178eadfe4.jpg"}
 ];
+  
 
 let vehicles=JSON.parse(localStorage.getItem("myVehicles")||"null")||initialVehicles;
 let selected=0;
